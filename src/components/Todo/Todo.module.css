@@ -1,0 +1,35 @@
+.todo {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  padding: 0.75rem;
+  margin-bottom: 0.5rem;
+  border: 1px solid #e0e0e0;
+  border-radius: 4px;
+  background-color: #ffffff;
+  transition: background-color 0.2s ease;
+}
+
+.todo:hover {
+  background-color: #f5f5f5;
+}
+
+.checkbox {
+  width: 20px;
+  height: 20px;
+  cursor: pointer;
+  margin-top: 2px;
+  flex-shrink: 0;
+}
+
+.title {
+  flex: 1;
+  color: #333;
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+
+.title.completed {
+  text-decoration: line-through;
+  color: #999;
+}

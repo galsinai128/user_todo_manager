@@ -1,0 +1,117 @@
+.home {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.title {
+  text-align: center;
+  margin: 0 0 10px 0;
+  padding: 1.5rem 2rem;
+  color: #2196f3;
+  font-size: 2.5rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  background: linear-gradient(135deg, #2196f3 0%, #1976d2 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  position: relative;
+  display: inline-block;
+  width: 300px;
+  text-shadow: 0 2px 4px rgba(33, 150, 243, 0.1);
+  align-self: center;
+}
+
+.title::after {
+  content: '';
+  position: absolute;
+  bottom: 0.5rem;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 80px;
+  height: 4px;
+  background: linear-gradient(90deg, #2196f3 0%, #1976d2 100%);
+  border-radius: 2px;
+  box-shadow: 0 2px 8px rgba(33, 150, 243, 0.3);
+}
+
+.content {
+  display: flex;
+  flex: 1;
+  gap: 1.5rem;
+  padding: 0 1.5rem 1.5rem 1.5rem;
+  min-height: 0;
+  max-height: calc(100vh - 120px);
+  overflow: hidden;
+}
+
+.sidebar {
+  width: 350px;
+  min-width: 300px;
+  border: 1px solid #e0e0e0;
+  border-radius: 8px;
+  background-color: #fafafa;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  max-height: 100%;
+}
+
+.main {
+  flex: 1;
+  min-width: 0;
+  border: 1px solid #e0e0e0;
+  border-radius: 8px;
+  background-color: #ffffff;
+  overflow: hidden;
+  width: 650px;
+  display: flex;
+  flex-direction: column;
+  max-height: 100%;
+}
+
+@media (max-width: 1025px) {
+  .sidebar {
+    width: 300px;
+  }
+  .main {
+    width: 500px;
+  }
+}
+
+
+@media (max-width: 768px) {
+  .main {
+    width: 100%;
+    display: none;
+  }
+  
+  .main.hasSelectedUser {
+    display: none;
+  }
+  
+  .content {
+    flex-direction: column;
+    padding: 0 1rem 1rem 1rem;
+  }
+
+  .sidebar {
+    width: 95%;
+    min-width: unset;
+    align-self: center;
+    overflow-x: hidden;
+  }
+
+  .title {
+    font-size: 1.75rem;
+    margin: 1.5rem 0 1rem 0;
+    padding: 1rem 1.5rem;
+  }
+  
+  .title::after {
+    width: 60px;
+    height: 3px;
+    bottom: 0.25rem;
+  }
+}

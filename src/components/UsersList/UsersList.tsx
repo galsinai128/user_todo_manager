@@ -6,7 +6,7 @@ import styles from './UsersList.module.css';
 
 function UsersList() {
   const { users, loading, error } = useUserStore();
-  const { handleShowTodos, isUserSelected } = useUserSelection();
+  const { handleShowTodos, isUserSelected, selectedUserRef } = useUserSelection();
 
   if (loading) {
     return (
@@ -35,20 +35,26 @@ function UsersList() {
   return (
     <div className={styles.container}>
       <div className={styles.usersList}>
-        {users.map((user) => (
-          <div key={user.id}>
-            <User 
-              user={user} 
-              isSelected={isUserSelected(user.id)}
-              onShowTodos={handleShowTodos}
-            />
-            {isUserSelected(user.id) && (
-              <div className={styles.mobileTodos}>
-                <TodosList className={styles.mobileTodosContainer} />
-              </div>
-            )}
-          </div>
-        ))}
+        {users.map((user) => {
+          const isSelected = isUserSelected(user.id);
+          return (
+            <div 
+              key={user.id}
+              ref={isSelected ? selectedUserRef : null}
+            >
+              <User 
+                user={user} 
+                isSelected={isSelected}
+                onShowTodos={handleShowTodos}
+              />
+              {isSelected && (
+                <div className={styles.mobileTodos}>
+                  <TodosList className={styles.mobileTodosContainer} />
+                </div>
+              )}
+            </div>
+          );
+        })}
       </div>
     </div>
   );
